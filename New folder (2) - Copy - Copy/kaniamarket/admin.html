@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت کانیا مارکت</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- سیستم احراز هویت -->
+  <div id="authModal" class="modal active">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-shield"></i> ورود به پنل مدیریت</h3>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername"><i class="fas fa-user"></i> نام کاربری:</label>
+            <input type="text" id="loginUsername" placeholder="admin یا manager" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword"><i class="fas fa-key"></i> رمز عبور:</label>
+            <div class="password-input-container">
+              <input type="password" id="loginPassword" placeholder="هر رمزی" required>
+              <button type="button" class="password-toggle" id="togglePassword">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-sign-in-alt"></i> ورود به پنل
+            </button>
+          </div>
+        </form>
+        <div class="login-footer">
+          <div class="divider">
+            <span>یا</span>
+          </div>
+          <button onclick="quickAdminAccess()" class="btn btn-outline">
+            <i class="fas fa-shield-alt"></i> ورود سریع مدیریت
+          </button>
+          <small>برای تست: admin / هر رمزی - کلید سریع: admin123</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ناوبری بالایی -->
+  <header class="admin-navbar" style="display: none;">
+    <div class="navbar-left">
+      <div class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <h1><i class="fas fa-cog"></i> پنل مدیریت کانیا مارکت</h1>
+      <div class="breadcrumb" id="breadcrumb">
+        <span>داشبورد</span>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="notification-bell" id="notificationBell">
+        <i class="fas fa-bell"></i>
+        <span class="notification-count">3</span>
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h4>اعلان‌ها</h4>
+            <span class="notification-time">هم اکنون</span>
+          </div>
+          <div class="notification-list">
+            <div class="notification-item new">
+              <i class="fas fa-shopping-cart"></i>
+              <div class="notification-content">
+                <p>سفارش جدید دریافت شد</p>
+                <span>#ORD-001</span>
+              </div>
+            </div>
+            <div class="notification-item new">
+              <i class="fas fa-box"></i>
+              <div class="notification-content">
+                <p>موجودی محصول در حال اتمام است</p>
+                <span>نوشابه کوکاکولا</span>
+              </div>
+            </div>
+            <div class="notification-item">
+              <i class="fas fa-chart-line"></i>
+              <div class="notification-content">
+                <p>گزارش هفتگی آماده است</p>
+                <span>آمار فروش</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="user-info">
+        <span id="userWelcome" class="user-welcome">خوش آمدید، مدیر سیستم</span>
+        <div class="user-menu">
+          <button class="user-avatar" id="userMenuBtn">
+            <i class="fas fa-user-circle"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="#" class="user-profile">
+              <i class="fas fa-user"></i>
+              <div>
+                <strong>مدیر سیستم</strong>
+                <span>سطح دسترسی: مدیر کل</span>
+              </div>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" onclick="showToast('تنظیمات پروفایل', 'info')"><i class="fas fa-cog"></i> تنظیمات پروفایل</a>
+            <a href="#" onclick="showToast('تنظیمات اعلان‌ها', 'info')"><i class="fas fa-bell"></i> تنظیمات اعلان‌ها</a>
+            <div class="dropdown-divider"></div>
+            <a href="index.html"><i class="fas fa-store"></i> بازگشت به فروشگاه</a>
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج از سیستم</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- سایدبار کناری -->
+  <aside class="admin-sidebar" id="adminSidebar" style="display: none;">
+    <div class="sidebar-header">
+      <div class="admin-avatar">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <div class="admin-info">
+        <h3>کانیا مارکت</h3>
+        <span class="admin-role">پنل مدیریت</span>
+      </div>
+    </div>
+    
+    <div class="sidebar-search">
+      <input type="text" placeholder="جستجوی منو..." id="sidebarSearch">
+      <i class="fas fa-search"></i>
+    </div>
+    
+    <ul class="sidebar-menu">
+      <li class="menu-item active" data-section="dashboardSection">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>داشبورد</span>
+      </li>
+      <li class="menu-item" data-section="productsSection">
+        <i class="fas fa-boxes"></i>
+        <span>مدیریت محصولات</span>
+      </li>
+      <li class="menu-item" data-section="ordersSection">
+        <i class="fas fa-receipt"></i>
+        <span>مدیریت سفارش‌ها</span>
+        <span class="menu-badge new">5</span>
+      </li>
+      <li class="menu-item" data-section="customersSection">
+        <i class="fas fa-users"></i>
+        <span>مشتریان</span>
+      </li>
+      <li class="menu-item" data-section="staffSection">
+        <i class="fas fa-user-tie"></i>
+        <span>مدیریت پرسنل</span>
+      </li>
+      <li class="menu-item" data-section="analyticsSection">
+        <i class="fas fa-chart-bar"></i>
+        <span>آمار و گزارشات</span>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <div class="system-status">
+        <div class="status-indicator online"></div>
+        <span>سیستم آنلاین</span>
+      </div>
+      <div class="sidebar-collapse" id="sidebarCollapse">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- بخش اصلی پنل -->
+  <main class="admin-main" id="adminMain" style="display: none;">
+    <!-- بخش داشبورد -->
+    <section id="dashboardSection" class="admin-section active">
+      <div class="section-header">
+        <h2><i class="fas fa-tachometer-alt"></i> داشبورد مدیریت</h2>
+        <p>نمای کلی از عملکرد فروشگاه - امروز: <span id="currentDate"></span></p>
+        <div class="header-actions">
+          <button class="btn btn-outline" onclick="refreshDashboard()">
+            <i class="fas fa-sync-alt"></i> بروزرسانی
+          </button>
+          <button class="btn btn-primary" onclick="generateReport()">
+            <i class="fas fa-download"></i> دریافت گزارش
+          </button>
+        </div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card primary">
+          <div class="stat-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalOrders">24</h3>
+            <p>سفارش‌های امروز</p>
+            <span class="stat-trend positive">+12%</span>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalRevenue">3,450,000</h3>
+            <p>درآمد امروز (تومان)</p>
+            <span class="stat-trend positive">+8%</span>
+          </div>
+        </div>
+        
+        <div class="stat-card warning">
+          <div class="stat-icon">
+            <i class="fas fa-box"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalProducts">156</h3>
+            <p>تعداد محصولات</p>
+            <span class="stat-trend">0%</span>
+          </div>
+        </div>
+        
+        <div class="stat-card info">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalCustomers">1,248</h3>
+            <p>مشتریان فعال</p>
+            <span class="stat-trend positive">+5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="dashboard-row">
+          <div class="chart-container">
+            <div class="chart-header">
+              <h3>آمار فروش ۷ روز اخیر</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="recent-orders">
+            <div class="card-header">
+              <h3>سفارش‌های اخیر</h3>
+              <a href="#" onclick="showSection('ordersSection')" class="view-all">مشاهده همه</a>
+            </div>
+            <div class="orders-list" id="recentOrdersList">
+              <!-- سفارش‌های اخیر -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="dashboard-row">
+          <div class="quick-actions">
+            <h3>عملیات سریع</h3>
+            <div class="actions-grid">
+              <button class="action-btn" onclick="showSection('productsSection')">
+                <i class="fas fa-plus-circle"></i>
+                <span>افزودن محصول جدید</span>
+              </button>
+              <button class="action-btn" onclick="showSection('ordersSection')">
+                <i class="fas fa-list-alt"></i>
+                <span>مشاهده سفارش‌ها</span>
+              </button>
+              <button class="action-btn" onclick="showSection('staffSection')">
+                <i class="fas fa-user-plus"></i>
+                <span>افزودن پرسنل</span>
+              </button>
+              <button class="action-btn" onclick="exportData()">
+                <i class="fas fa-file-export"></i>
+                <span>خروجی اطلاعات</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="system-status-card">
+            <h3>وضعیت سیستم</h3>
+            <div class="status-list">
+              <div class="status-item">
+                <span class="status-title">سرور</span>
+                <div class="status-value online">
+                  <i class="fas fa-circle"></i>
+                  آنلاین
+                </div>
+              </div>
+              <div class="status-item">
+                <span class="status-title">پایگاه داده</span>
+                <div class="status-value online">
+                  <i class="fas fa-circle"></i>
+                  فعال
+                </div>
+              </div>
+              <div class="status-item">
+                <span class="status-title">فضای ذخیره‌سازی</span>
+                <div class="status-value warning">
+                  <i class="fas fa-circle"></i>
+                  ۷۵% پر
+                </div>
+              </div>
+              <div class="status-item">
+                <span class="status-title">آخرین بروزرسانی</span>
+                <div class="status-value">
+                  <span id="lastUpdateTime">هم اکنون</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش محصولات -->
+    <section id="productsSection" class="admin-section">
+      <div class="section-header">
+        <h2><i class="fas fa-boxes"></i> مدیریت محصولات</h2>
+        <p>افزودن، ویرایش و حذف محصولات فروشگاه</p>
+        <div class="header-actions">
+          <button id="addProductBtn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> افزودن محصول جدید
+          </button>
+        </div>
+      </div>
+
+      <div id="productFormContainer" class="form-container hidden">
+        <form id="productForm" class="admin-form">
+          <h3><i class="fas fa-edit"></i> <span id="productFormTitle">افزودن محصول جدید</span></h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productName">نام محصول *</label>
+              <input type="text" id="productName" placeholder="نام محصول" required>
+            </div>
+            <div class="form-group">
+              <label for="productPrice">قیمت (تومان) *</label>
+              <input type="number" id="productPrice" placeholder="قیمت محصول" required min="0">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productCategory">دسته‌بندی *</label>
+              <select id="productCategory" required>
+                <option value="">انتخاب دسته‌بندی</option>
+                <option value="beverages">نوشیدنی‌ها</option>
+                <option value="dairy">لبنیات</option>
+                <option value="snacks">تنقلات</option>
+                <option value="bakery">نان و شیرینی</option>
+                <option value="fruits">میوه و سبزیجات</option>
+                <option value="meat">گوشت و مرغ</option>
+                <option value="frozen">مواد منجمد</option>
+                <option value="household">مواد شوینده</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="productStock">موجودی *</label>
+              <input type="number" id="productStock" placeholder="تعداد موجودی" required min="0" value="10">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productImage">لینک تصویر محصول *</label>
+            <div class="image-input-container">
+              <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+            </div>
+            <div class="image-preview" id="imagePreview"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="productDescription">توضیحات محصول *</label>
+            <textarea id="productDescription" placeholder="توضیحات کامل محصول" rows="4" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> <span id="productSubmitText">ذخیره محصول</span>
+            </button>
+            <button type="button" id="cancelProductBtn" class="btn btn-secondary">
+              <i class="fas fa-times"></i> انصراف
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h3>لیست محصولات</h3>
+          <div class="table-actions">
+            <div class="search-box">
+              <input type="text" id="productSearch" placeholder="جستجوی محصول..." class="search-input">
+              <i class="fas fa-search"></i>
+            </div>
+            <select id="categoryFilter" class="filter-select">
+              <option value="all">همه دسته‌بندی‌ها</option>
+              <option value="beverages">نوشیدنی‌ها</option>
+              <option value="dairy">لبنیات</option>
+              <option value="snacks">تنقلات</option>
+              <option value="bakery">نان و شیرینی</option>
+            </select>
+            <button class="btn btn-outline" onclick="refreshProducts()">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <table id="productsTable" class="admin-table">
+            <thead>
+              <tr>
+                <th width="80">تصویر</th>
+                <th>نام محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>وضعیت</th>
+                <th width="140">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- محصولات اینجا نمایش داده می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="table-footer">
+          <div class="table-info">
+            نمایش <span id="productsCount">0</span> محصول از <span id="totalProductsCount">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش سفارش‌ها -->
+    <section id="ordersSection" class="admin-section">
+      <div class="section-header">
+        <h2><i class="fas fa-receipt"></i> مدیریت سفارش‌ها</h2>
+        <p>پیگیری و مدیریت سفارش‌های مشتریان</p>
+      </div>
+
+      <div class="orders-stats">
+        <div class="order-stat-card">
+          <div class="stat-icon pending">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>8</h3>
+            <p>در انتظار پردازش</p>
+          </div>
+        </div>
+        <div class="order-stat-card">
+          <div class="stat-icon processing">
+            <i class="fas fa-cog"></i>
+          </div>
+          <div class="stat-info">
+            <h3>12</h3>
+            <p>در حال پردازش</p>
+          </div>
+        </div>
+        <div class="order-stat-card">
+          <div class="stat-icon shipped">
+            <i class="fas fa-shipping-fast"></i>
+          </div>
+          <div class="stat-info">
+            <h3>5</h3>
+            <p>ارسال شده</p>
+          </div>
+        </div>
+        <div class="order-stat-card">
+          <div class="stat-icon delivered">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <h3>156</h3>
+            <p>تحویل شده</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h3>لیست سفارش‌ها</h3>
+          <div class="table-actions">
+            <select id="orderStatusFilter" class="filter-select">
+              <option value="all">همه وضعیت‌ها</option>
+              <option value="pending">در انتظار پردازش</option>
+              <option value="processing">در حال پردازش</option>
+              <option value="shipped">ارسال شده</option>
+              <option value="delivered">تحویل شده</option>
+            </select>
+            <button class="btn btn-outline" onclick="refreshOrders()">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <table id="ordersTable" class="admin-table">
+            <thead>
+              <tr>
+                <th width="100">شماره سفارش</th>
+                <th>مشتری</th>
+                <th>محصولات</th>
+                <th>مبلغ کل</th>
+                <th>تاریخ</th>
+                <th>وضعیت</th>
+                <th width="120">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <!-- سفارش‌ها اینجا نمایش داده می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="table-footer">
+          <div class="table-info">
+            نمایش <span id="ordersCount">0</span> سفارش از <span id="totalOrdersCount">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش مشتریان -->
+    <section id="customersSection" class="admin-section">
+      <div class="section-header">
+        <h2><i class="fas fa-users"></i> مدیریت مشتریان</h2>
+        <p>مدیریت اطلاعات و سوابق مشتریان</p>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h3>لیست مشتریان</h3>
+          <div class="table-actions">
+            <div class="search-box">
+              <input type="text" id="customerSearch" placeholder="جستجوی مشتری..." class="search-input">
+              <i class="fas fa-search"></i>
+            </div>
+            <button class="btn btn-outline" onclick="refreshCustomers()">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <table id="customersTable" class="admin-table">
+            <thead>
+              <tr>
+                <th>نام مشتری</th>
+                <th>ایمیل</th>
+                <th>تلفن</th>
+                <th>تعداد سفارشات</th>
+                <th>مجموع خرید</th>
+                <th>وضعیت</th>
+                <th width="100">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody">
+              <!-- مشتریان اینجا نمایش داده می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="table-footer">
+          <div class="table-info">
+            نمایش <span id="customersCount">0</span> مشتری از <span id="totalCustomersCount">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش پرسنل -->
+    <section id="staffSection" class="admin-section">
+      <div class="section-header">
+        <h2><i class="fas fa-user-tie"></i> مدیریت پرسنل</h2>
+        <p>مدیریت کاربران و دسترسی‌های پنل مدیریت</p>
+        <div class="header-actions">
+          <button id="addStaffBtn" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> افزودن پرسنل جدید
+          </button>
+        </div>
+      </div>
+
+      <div id="staffFormContainer" class="form-container hidden">
+        <form id="staffForm" class="admin-form">
+          <h3><i class="fas fa-user-edit"></i> <span id="staffFormTitle">افزودن پرسنل جدید</span></h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="staffName">نام و نام خانوادگی *</label>
+              <input type="text" id="staffName" placeholder="نام پرسنل" required>
+            </div>
+            <div class="form-group">
+              <label for="staffRole">سمت *</label>
+              <select id="staffRole" required>
+                <option value="">انتخاب سمت</option>
+                <option value="admin">مدیر سیستم</option>
+                <option value="supervisor">ناظر</option>
+                <option value="operator">اپراتور</option>
+                <option value="support">پشتیبان</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="staffEmail">ایمیل *</label>
+              <input type="email" id="staffEmail" placeholder="ایمیل" required>
+            </div>
+            <div class="form-group">
+              <label for="staffPhone">شماره تلفن *</label>
+              <input type="tel" id="staffPhone" placeholder="شماره تلفن" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="staffPassword">رمز عبور *</label>
+              <div class="password-input-container">
+                <input type="password" id="staffPassword" placeholder="رمز عبور" required>
+                <button type="button" class="password-toggle" id="toggleStaffPassword">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="staffConfirmPassword">تکرار رمز عبور *</label>
+              <input type="password" id="staffConfirmPassword" placeholder="تکرار رمز عبور" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> <span id="staffSubmitText">ذخیره پرسنل</span>
+            </button>
+            <button type="button" id="cancelStaffBtn" class="btn btn-secondary">
+              <i class="fas fa-times"></i> انصراف
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h3>لیست پرسنل</h3>
+          <div class="table-actions">
+            <div class="search-box">
+              <input type="text" id="staffSearch" placeholder="جستجوی پرسنل..." class="search-input">
+              <i class="fas fa-search"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <table id="staffTable" class="admin-table">
+            <thead>
+              <tr>
+                <th>نام</th>
+                <th>سمت</th>
+                <th>ایمیل</th>
+                <th>تلفن</th>
+                <th>وضعیت</th>
+                <th width="120">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody">
+              <!-- پرسنل اینجا نمایش داده می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="table-footer">
+          <div class="table-info">
+            نمایش <span id="staffCount">0</span> پرسنل از <span id="totalStaffCount">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش آمار و گزارشات -->
+    <section id="analyticsSection" class="admin-section">
+      <div class="section-header">
+        <h2><i class="fas fa-chart-bar"></i> آمار و گزارشات</h2>
+        <p>تحلیل عملکرد و آمار پیشرفته فروشگاه</p>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="generateDetailedReport()">
+            <i class="fas fa-file-pdf"></i> گزارش PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="analytics-content">
+        <div class="analytics-row">
+          <div class="chart-container large">
+            <div class="chart-header">
+              <h3>آمار فروش و درآمد</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <div class="analytics-row">
+          <div class="stats-cards">
+            <div class="stat-card large">
+              <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="totalSales">12,450,000</h3>
+                <p>فروش کل این ماه (تومان)</p>
+                <span class="stat-trend positive">+15%</span>
+              </div>
+            </div>
+            
+            <div class="stat-card large">
+              <div class="stat-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="totalOrdersCount">324</h3>
+                <p>تعداد سفارش‌های این ماه</p>
+                <span class="stat-trend positive">+8%</span>
+              </div>
+            </div>
+            
+            <div class="stat-card large">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="newCustomers">89</h3>
+                <p>مشتریان جدید این ماه</p>
+                <span class="stat-trend positive">+12%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner">
+      <i class="fas fa-cog fa-spin"></i>
+      <p>در حال بارگذاری...</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="admin.js"></script>
+  <script src="secure-auth.js"></script>
+</body>
+</html>

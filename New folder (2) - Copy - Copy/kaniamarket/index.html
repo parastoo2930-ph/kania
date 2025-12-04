@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کانیا مارکت | فروشگاه آنلاین لوکس</title>
+  <meta name="description" content="فروشگاه آنلاین کانیا مارکت - مرکز خرید محصولات تازه و با کیفیت با ۴ ماه سابقه درخشان">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <!-- سیستم لاگین مخفی -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-lock"></i> ورود به پنل مدیریت</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername"><i class="fas fa-user"></i> نام کاربری:</label>
+            <input type="text" id="loginUsername" placeholder="نام کاربری یا کد پرسنلی" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword"><i class="fas fa-key"></i> رمز عبور:</label>
+            <div class="password-input-container">
+              <input type="password" id="loginPassword" placeholder="رمز عبور" required>
+              <button type="button" class="password-toggle" id="togglePassword">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="rememberMe">
+              <span class="checkmark"></span>
+              مرا به خاطر بسپار
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-sign-in-alt"></i> ورود به پنل
+            </button>
+          </div>
+        </form>
+        <div class="login-footer">
+          <div class="divider">
+            <span>یا</span>
+          </div>
+          <button onclick="quickAdminAccess()" class="btn btn-outline">
+            <i class="fas fa-shield-alt"></i> ورود سریع مدیریت
+          </button>
+          <small>فقط برای مدیر سیستم - دسترسی سطح بالا</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- هدر سایت -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <!-- لوگو -->
+        <div class="nav-logo">
+          <a href="#top">
+            <img src="/assets/images/logo.png" alt="لوگوی کانیا مارکت - فروشگاه آنلاین" onerror="this.src='https://via.placeholder.com/40/0a5d36/ffffff?text=KM'">
+            <span>کانیا مارکت</span>
+          </a>
+        </div>
+        
+        <!-- دکمه همبرگر -->
+        <button class="hamburger" aria-label="منوی اصلی">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <!-- منوی ناوبری -->
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#top" class="nav-link active">خانه</a>
+          </li>
+          <li class="nav-item">
+            <a href="#products" class="nav-link">محصولات</a>
+          </li>
+          <li class="nav-item">
+            <a href="#categories" class="nav-link">دسته‌بندی‌ها</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link">درباره ما</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">تماس با ما</a>
+          </li>
+        </ul>
+        
+        <!-- اقدامات ناوبری -->
+        <div class="nav-actions">
+          <button class="search-btn" id="searchToggle" aria-label="جستجو">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="cart-btn" id="cartButton" aria-label="سبد خرید">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </button>
+          
+          <!-- لینک پنل مدیریت - ابتدا مخفی -->
+          <a href="admin.html" class="admin-btn hidden" id="adminPanelLink" title="پنل مدیریت">
+            <i class="fas fa-cog"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- نوار جستجو -->
+      <div class="search-container" id="searchContainer" style="display: none;">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="جستجوی محصولات... (برای دسترسی مدیریت: #admin)" 
+                 onkeypress="handleSearchInput(event)" aria-label="جستجوی محصولات">
+          <button class="search-submit" aria-label="ارسال جستجو">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- بخش هیرو با تیزر ویدیویی -->
+  <section class="hero" id="top">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline poster="hero-poster.jpg">
+        <source src="assets/videos/hero-video.mp4" type="video/mp4">
+        <source src="assets/videos/hero-video.webm" type="video/webm">
+        <img src="assets/images/hero-fallback.jpg" alt="کانیا مارکت - فروشگاه آنلاین">
+        مرورگر شما از ویدیو پشتیبانی نمی‌کند.
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">به کانیا مارکت خوش آمدید</h1>
+      <p class="hero-description">مرکز خرید آنلاین با بهترین کیفیت و قیمت</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">مشاهده محصولات</a>
+        <a href="#categories" class="btn btn-outline">دسته‌بندی‌ها</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش دسته‌بندی‌ها -->
+  <section id="categories" class="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">دسته‌بندی محصولات</h2>
+        <p class="section-description">محصولات مورد نظر خود را در دسته‌ بندی‌های مختلف پیدا کنید</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" data-category="beverages">
+          <div class="category-icon">
+            <i class="fas fa-wine-bottle"></i>
+          </div>
+          <h3 class="category-title">نوشیدنی‌ها</h3>
+          <p class="category-description">انواع نوشیدنی‌های سرد و گرم</p>
+          <a href="#products?category=beverages" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="dairy">
+          <div class="category-icon">
+            <i class="fas fa-cheese"></i>
+          </div>
+          <h3 class="category-title">لبنیات</h3>
+          <p class="category-description">شیر، پنیر، ماست و سایر لبنیات</p>
+          <a href="#products?category=dairy" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="snacks">
+          <div class="category-icon">
+            <i class="fas fa-cookie"></i>
+          </div>
+          <h3 class="category-title">تنقلات</h3>
+          <p class="category-description">انواع شکلات، بیسکویت و آجیل</p>
+          <a href="#products?category=snacks" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="bakery">
+          <div class="category-icon">
+            <i class="fas fa-bread-slice"></i>
+          </div>
+          <h3 class="category-title">نان و شیرینی</h3>
+          <p class="category-description">انواع نان تازه و شیرینی‌های خانگی</p>
+          <a href="#products?category=bakery" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="fruits">
+          <div class="category-icon">
+            <i class="fas fa-apple-alt"></i>
+          </div>
+          <h3 class="category-title">میوه و سبزیجات</h3>
+          <p class="category-description">تازه و ارگانیک</p>
+          <a href="#products?category=fruits" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="meat">
+          <div class="category-icon">
+            <i class="fas fa-drumstick-bite"></i>
+          </div>
+          <h3 class="category-title">گوشت و مرغ</h3>
+          <p class="category-description">تازه و با کیفیت</p>
+          <a href="#products?category=meat" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="frozen">
+          <div class="category-icon">
+            <i class="fas fa-ice-cream"></i>
+          </div>
+          <h3 class="category-title">مواد منجمد</h3>
+          <p class="category-description">غذاهای منجمد و بستنی</p>
+          <a href="#products?category=frozen" class="category-link">مشاهده محصولات</a>
+        </div>
+        
+        <div class="category-card" data-category="household">
+          <div class="category-icon">
+            <i class="fas fa-pump-soap"></i>
+          </div>
+          <h3 class="category-title">مواد شوینده</h3>
+          <p class="category-description">شوینده‌های خانگی و بهداشتی</p>
+          <a href="#products?category=household" class="category-link">مشاهده محصولات</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش پیشنهادات ویژه با تایمر -->
+  <section class="special-offers">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">پیشنهادات ویژه</h2>
+        <p class="section-description">فرصت استثنایی با تخفیف‌های ویژه</p>
+      </div>
+      <div class="offer-timer">
+        <div class="timer-item">
+          <span class="timer-number" id="days">00</span>
+          <span class="timer-label">روز</span>
+        </div>
+        <div class="timer-item">
+          <span class="timer-number" id="hours">00</span>
+          <span class="timer-label">ساعت</span>
+        </div>
+        <div class="timer-item">
+          <span class="timer-number" id="minutes">00</span>
+          <span class="timer-label">دقیقه</span>
+        </div>
+        <div class="timer-item">
+          <span class="timer-number" id="seconds">00</span>
+          <span class="timer-label">ثانیه</span>
+        </div>
+      </div>
+      <div class="offers-grid" id="specialOffersContainer">
+        <!-- محصولات ویژه به صورت دینامیک لود می‌شوند -->
+        <div class="loading-offers">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>در حال بارگذاری پیشنهادات ویژه...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش محصولات پربازدید -->
+  <section class="popular-products">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">پربازدیدترین‌ها</h2>
+        <p class="section-description">محصولات محبوب مشتریان</p>
+      </div>
+      <div class="products-grid" id="popularProductsContainer">
+        <!-- محصولات پربازدید به صورت دینامیک -->
+        <div class="loading-products">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>در حال بارگذاری محصولات پربازدید...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش محصولات ویژه -->
+  <section id="products" class="products">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">محصولات ویژه</h2>
+        <p class="section-description">پرفروش‌ترین محصولات ما</p>
+        <div class="section-actions">
+          <button id="refreshProducts" class="btn btn-outline">
+            <i class="fas fa-sync-alt"></i> بروزرسانی محصولات
+          </button>
+          <button id="filterProducts" class="btn btn-secondary">
+            <i class="fas fa-filter"></i> فیلتر
+          </button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsContainer">
+        <!-- محصولات به صورت دینامیک لود می‌شوند -->
+        <div class="loading-products">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>در حال بارگذاری محصولات...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش درباره ما -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2 class="section-title">درباره کانیا مارکت</h2>
+          <p>کانیا مارکت یک فروشگاه مدرن و لوکس است که با ۴ ماه سابقه درخشان در زمینه عرضه محصولات تازه و باکیفیت، اکنون به صورت آنلاین در خدمت شما هستیم.</p>
+          <p>کیفیت محصولات و رضایت مشتریان اولویت اصلی ماست. تیم پشتیبانی ما همیشه آماده پاسخگویی به سوالات و حل مشکلات شماست.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-number">۵۰۰+</div>
+              <div class="stat-label">محصول</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">۱۰,۰۰۰+</div>
+              <div class="stat-label">مشتری راضی</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">۴+</div>
+              <div class="stat-label">ماه تجربه</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">۱۰۰%</div>
+              <div class="stat-label">رضایت</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="/assets/images/hero-fallback.jpg.jpg" alt="داخل فروشگاه کانیا مارکت" onerror="this.src='https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&h=400&fit=crop&auto=format'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="/assets/images/logo.png" alt="لوگوی کانیا مارکت" onerror="this.src='https://via.placeholder.com/32/ffffff/0a5d36?text=KM'">
+            <span>کانیا مارکت</span>
+          </div>
+          <p>فروشگاه آنلاین با بهترین محصولات و خدمات</p>
+          <div class="social-links">
+            <a href="https://instagram.com/kaniamarket" target="_blank" aria-label="اینستاگرام کانیا مارکت">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://t.me/kaniamarket" target="_blank" aria-label="تلگرام کانیا مارکت">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://wa.me/989121234567" target="_blank" aria-label="واتساپ کانیا مارکت">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://tiktok.com/@kaniamarket" target="_blank" aria-label="تیک‌تاک کانیا مارکت">
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-section qr-section">
+          <h3>اسکن برای دسترسی سریع</h3>
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://kaniamarket.ir&format=svg&color=0a5d36" 
+                 alt="QR Code برای دسترسی به سایت کانیا مارکت">
+          </div>
+          <p>اسکن کنید و مستقیماً وارد سایت شوید</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>لینک‌های سریع</h3>
+          <ul>
+            <li><a href="#top"><i class="fas fa-home"></i> خانه</a></li>
+            <li><a href="#products"><i class="fas fa-shopping-bag"></i> محصولات</a></li>
+            <li><a href="#categories"><i class="fas fa-list"></i> دسته‌بندی‌ها</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="privacy.html"><i class="fas fa-shield-alt"></i> حریم خصوصی</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>تماس با ما</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>تلفن:</strong>
+                <span>۰۴۴-۴۶۲۸۰۳۱۹</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>ایمیل:</strong>
+                <span>kaniamarket53@gmail.com</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>آدرس:</strong>
+                <span>کلتپه، بلوار استاد هژار، روبروی خیابان سیمینه نبش خیابان تەوار۱۲ (فرعی خیابان شورا)</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>© ۲۰۲۴ کانیا مارکت. تمام حقوق محفوظ است.</p>
+        </div>
+        <div class="footer-extra">
+          <a href="terms.html">قوانین و مقررات</a>
+          <a href="shipping.html">شرایط ارسال</a>
+          <a href="return.html">سیاست بازگشت</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- سایدبار سبد خرید -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> سبد خرید شما</h3>
+      <button class="close-cart" id="closeCart" aria-label="بستن سبد خرید">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="cart-body">
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+          <i class="fas fa-shopping-basket"></i>
+          <p>سبد خرید شما خالی است</p>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <div class="cart-total">
+          <span>جمع کل:</span>
+          <span id="cartTotal">۰ تومان</span>
+        </div>
+        <div class="cart-actions">
+          <button class="btn btn-outline" id="clearCartBtn">پاک کردن سبد</button>
+          <button class="btn btn-primary" id="checkoutBtn">تکمیل خرید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنل تسویه حساب -->
+  <div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-content">
+      <div class="checkout-header">
+        <h3><i class="fas fa-receipt"></i> تکمیل اطلاعات خرید</h3>
+        <button class="close-checkout" id="closeCheckout" aria-label="بستن فرم خرید">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="checkout-body">
+        <form class="checkout-form" id="checkoutForm">
+          <!-- مراحل خرید -->
+          <div class="checkout-steps">
+            <div class="step active" data-step="1">اطلاعات شخصی</div>
+            <div class="step" data-step="2">آدرس تحویل</div>
+            <div class="step" data-step="3">روش پرداخت</div>
+            <div class="step" data-step="4">تأیید نهایی</div>
+          </div>
+          
+          <div class="form-step active" id="step1">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">نام <span class="required">*</span></label>
+                <input type="text" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">نام خانوادگی <span class="required">*</span></label>
+                <input type="text" id="lastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">شماره تلفن <span class="required">*</span></label>
+              <input type="tel" id="phone" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required>
+            </div>
+            <div class="form-group">
+              <label for="email">ایمیل (اختیاری)</label>
+              <input type="email" id="email" placeholder="example@domain.com">
+            </div>
+            <button type="button" class="btn btn-primary next-step" data-next="2">مرحله بعد</button>
+          </div>
+          
+          <!-- مراحل دیگر به صورت مشابه -->
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- دکمه‌های دسترسی سریع -->
+  <div class="quick-access-buttons">
+    <button onclick="scrollToTop()" class="scroll-top-btn" title="بازگشت به بالا">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    <button onclick="showAdminLogin()" class="admin-access-btn" title="دسترسی مدیریت">
+      <i class="fas fa-user-shield"></i>
+    </button>
+    <button onclick="toggleDarkMode()" class="dark-mode-btn" title="تغییر حالت رنگ">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <!-- اسکریپت‌ها -->
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+</body>
+</html>
